@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Price Comparison</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Price Comparison & Deal Alert System</h1>
+<div class="card">
+  <h2>Signup</h2>
+  <input type="text" id="signupName" placeholder="Name" />
+  <input type="email" id="signupEmail" placeholder="Email" />
+  <input type="password" id="signupPassword" placeholder="Password" />
+  <button onclick="signup()">Signup</button>
+</div>
+
+<div class="card">
+  <h2>Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email" />
+  <input type="password" id="loginPassword" placeholder="Password" />
+  <button onclick="login()">Login</button>
+</div>
+    <div class="card">
+      <h2>Search Product</h2>
+      <input type="text" id="productName" placeholder="Enter product name" />
+      <button onclick="searchProduct()">Search</button>
+    </div>
+
+    <div class="card">
+      <h2>Best Deal</h2>
+      <div id="bestDeal">No search yet.</div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div id="results">No results yet.</div>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
