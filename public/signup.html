@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Shopper - Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-center">
+    <div class="auth-shell">
+      <div class="brand-header">
+        <div class="brand-badge">Smart Shopping Assistant</div>
+        <h1 class="brand-title">Smart Shopper</h1>
+        <p class="brand-subtitle">Create your account and start saving.</p>
+      </div>
+
+      <div class="card auth-card">
+        <h2>Create Account</h2>
+        <p class="card-intro">
+          Join Smart Shopper to explore deals, compare prices, and build toward smarter shopping decisions.
+        </p>
+
+        <input type="text" id="signupName" placeholder="Full name" />
+        <input type="email" id="signupEmail" placeholder="Email address" />
+        <input type="password" id="signupPassword" placeholder="Password" />
+
+        <button onclick="signup()">Sign Up</button>
+
+        <p id="message"></p>
+
+        <p class="switch-link">
+          Already have an account?
+          <a href="login.html">Login</a>
+        </p>
+
+        <p class="auth-footer-note">
+          Secure access to your Smart Shopper experience.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

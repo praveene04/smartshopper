@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Shopper - Deal Search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <div class="brand-badge">Smart Shopping Assistant</div>
+        <h1 class="app-title">Smart Shopper</h1>
+        <p class="app-tagline">Compare prices. Find the best deal. Save time.</p>
+        <div id="welcomeText" class="welcome-chip">Welcome!</div>
+      </div>
+      <button class="secondary-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Search Best Deals</h2>
+      <p class="card-intro">
+        Enter a product name to fetch real-time product data and identify the best available deal.
+      </p>
+      <input type="text" id="productName" placeholder="Enter product name (e.g. iPhone 15)" />
+      <button onclick="searchProduct()">Search</button>
+      <p id="message"></p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Best Deal</h2>
+      <div id="bestDeal">No search yet.</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Results</h2>
+      <div id="results">No results yet.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
