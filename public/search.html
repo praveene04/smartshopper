@@ -3,40 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Shopper - Deal Search</title>
+  <title>Smart Shopper — Deal Search</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <div>
-        <div class="brand-badge">Smart Shopping Assistant</div>
-        <h1 class="app-title">Smart Shopper</h1>
-        <p class="app-tagline">Compare prices. Find the best deal. Save time.</p>
-        <div id="welcomeText" class="welcome-chip">Welcome!</div>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- ── ALERT MODAL ── -->
+  <div id="alertModalBg" class="modal-bg hidden" onclick="closeAlertModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon">🔔</div>
+        <div>
+          <h2 class="modal-title">Set Price Alert</h2>
+          <p class="modal-sub" id="modalProductName">—</p>
+        </div>
+        <button class="modal-close" onclick="closeAlertModal()">✕</button>
       </div>
-      <button class="secondary-btn" onclick="logout()">Logout</button>
-    </div>
 
-    <div class="card">
-      <h2 class="section-title">Search Best Deals</h2>
-      <p class="card-intro">
-        Enter a product name to fetch real-time product data and identify the best available deal.
-      </p>
-      <input type="text" id="productName" placeholder="Enter product name (e.g. iPhone 15)" />
-      <button onclick="searchProduct()">Search</button>
-      <p id="message"></p>
-    </div>
+      <div class="modal-body">
+        <div class="modal-price-row">
+          <div class="modal-price-box">
+            <span class="modal-price-label">Current best price</span>
+            <span class="modal-price-value" id="modalCurrentPrice">—</span>
+          </div>
+        </div>
 
-    <div class="card">
-      <h2 class="section-title">Best Deal</h2>
-      <div id="bestDeal">No search yet.</div>
-    </div>
+        <label class="field-label" for="alertTargetPrice">Notify me when price drops below</label>
+        <div class="alert-input-wrap">
+          <span class="alert-dollar">$</span>
+          <input id="alertTargetPrice" type="number" min="0" step="0.01" placeholder="e.g. 750" />
+        </div>
+        <p class="modal-hint">We'll check prices every hour and email you at <strong id="modalUserEmail">—</strong> the moment it drops below your target.</p>
+        <p id="alertMessage" class="alert-msg"></p>
+      </div>
 
-    <div class="card">
-      <h2 class="section-title">Results</h2>
-      <div id="results">No results yet.</div>
+      <div class="modal-footer">
+        <button class="modal-cancel-btn" onclick="closeAlertModal()">Cancel</button>
+        <button class="modal-submit-btn" onclick="submitAlert()">
+          <span id="alertBtnLabel">Set Alert</span>
+          <span id="alertBtnSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
     </div>
+  </div>
+
+  <!-- ── ALERTS PANEL (sidebar drawer) ── -->
+  <div id="alertsPanelBg" class="modal-bg hidden" onclick="closeAlertsPanel()">
+    <div class="alerts-panel" onclick="event.stopPropagation()">
+      <div class="alerts-panel-header">
+        <h2 class="alerts-panel-title">◎ My Alerts</h2>
+        <button class="modal-close" onclick="closeAlertsPanel()">✕</button>
+      </div>
+      <div id="alertsList" class="alerts-list">
+        <p class="alerts-empty">Loading…</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Smart<br/>Shopper</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#">
+          <span class="nav-icon">⌕</span> Search
+        </a>
+        <a class="nav-item" href="#" onclick="openAlertsPanel(); return false;">
+          <span class="nav-icon">◎</span> My Alerts
+          <span id="alertsBadge" class="alerts-badge hidden">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="welcomeText" class="user-chip">Welcome!</div>
+        <button class="logout-btn" onclick="logout()">
+          <span>Sign out</span> →
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <header class="page-header">
+        <div>
+          <p class="page-eyebrow">Real-time price comparison</p>
+          <h1 class="page-title">Find the best deal</h1>
+        </div>
+        <div class="header-stats">
+          <div class="stat-pill">
+            <span class="stat-num" id="resultCount">—</span>
+            <span class="stat-label">results</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="savingsStat">—</span>
+            <span class="stat-label">max savings</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Search bar -->
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="productName"
+            type="text"
+            placeholder="Search any product — iPhone 15, AirPods Pro, Nike Air Max…"
+            autocomplete="off"
+          />
+          <button class="search-btn" onclick="searchProduct()" id="searchBtn">
+            <span id="btnLabel">Search</span>
+            <span id="btnSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+        <div class="filter-row" id="filterRow" style="display:none">
+          <span class="filter-label">Sort by:</span>
+          <button class="filter-chip active" onclick="sortResults('price')">Lowest Price</button>
+          <button class="filter-chip" onclick="sortResults('name')">Name</button>
+          <button class="filter-chip" onclick="sortResults('platform')">Store</button>
+        </div>
+      </div>
+
+      <p id="message" class="status-msg"></p>
+
+      <!-- AI Deal Summary -->
+      <div id="aiSummaryWrap" class="ai-summary-wrap hidden">
+        <div class="ai-summary-card">
+          <span class="ai-summary-icon">✦</span>
+          <p class="ai-summary-text" id="aiSummaryText">Analysing deals…</p>
+        </div>
+      </div>
+
+      <!-- Best deal banner -->
+      <div id="bestDealWrap" class="best-deal-wrap hidden">
+        <div class="best-deal-card">
+          <div class="best-deal-badge">🏆 Best Deal</div>
+          <div class="best-deal-body">
+            <div>
+              <p class="best-deal-name" id="bdName">—</p>
+              <p class="best-deal-store" id="bdStore">—</p>
+            </div>
+            <div class="best-deal-right">
+              <p class="best-deal-price" id="bdPrice">—</p>
+              <div class="best-deal-actions">
+                <a id="bdLink" href="#" target="_blank" class="buy-btn">Buy Now →</a>
+                <button class="alert-btn" id="bdAlertBtn" onclick="openAlertModal()">🔔 Set Alert</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results grid -->
+      <div id="resultsSection" class="hidden">
+        <h2 class="section-label">All Results</h2>
+        <div id="results" class="results-grid"></div>
+      </div>
+
+      <!-- Price history chart -->
+      <div id="chartSection" class="chart-section hidden">
+        <h2 class="section-label">7-Day Price History</h2>
+        <div class="chart-card">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+
+    </main>
   </div>
 
   <script src="app.js"></script>

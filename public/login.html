@@ -3,39 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Shopper - Login</title>
+  <title>Smart Shopper — Login</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="page-center">
-    <div class="auth-shell">
-      <div class="brand-header">
-        <div class="brand-badge">Smart Shopping Assistant</div>
-        <h1 class="brand-title">Smart Shopper</h1>
-        <p class="brand-subtitle">Shop smarter. Save more.</p>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="auth-page">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <span class="auth-logo-icon">◈</span>
+        <div class="auth-logo-name">Smart Shopper</div>
+        <div class="auth-logo-tag">Compare prices. Save money.</div>
       </div>
 
-      <div class="card auth-card">
-        <h2>Welcome Back</h2>
-        <p class="card-intro">
-          Log in to search products, compare prices, and discover the best deal in real time.
-        </p>
+      <h2>Sign in to your account</h2>
 
-        <input type="email" id="loginEmail" placeholder="Email address" />
-        <input type="password" id="loginPassword" placeholder="Password" />
+      <label class="field-label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" />
 
-        <button onclick="login()">Login</button>
+      <label class="field-label" for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
 
-        <p id="message"></p>
+      <button class="auth-submit" onclick="login()">Sign In</button>
 
-        <p class="switch-link">
-          New to Smart Shopper?
-          <a href="signup.html">Create an account</a>
-        </p>
+      <p id="message"></p>
 
-        <p class="auth-footer-note">
-          Compare prices across stores with one search.
-        </p>
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Sign up</a>
       </div>
     </div>
   </div>
